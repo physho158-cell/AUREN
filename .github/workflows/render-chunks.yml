@@ -81,7 +81,17 @@ jobs:
           RENDER_SCALE: ${{ inputs.scale }}
           RENDER_GL: ${{ inputs.gl }}
           OUT_FILE: out/chunk_${{ matrix.id }}.mp4
-        run: bash scripts/render.sh
+        run: |
+          set -o pipefail
+          if ! bash scripts/render.sh 2>&1 | tee /tmp/render.log; then
+            python3 - <<'PYLOG'
+          from pathlib import Path
+          text = Path('/tmp/render.log').read_text(errors='replace')[-6000:]
+          text = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=Render failed::' + text)
+          PYLOG
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.id }}
