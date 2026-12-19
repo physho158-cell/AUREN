@@ -48,8 +48,8 @@ jobs:
           python3 - <<'PYIMAGE'
           import base64
           data=base64.b64encode(open('../out/rice3d_test.jpg','rb').read()).decode()
-          for i in range(0,len(data),6000):
-              print(f'::notice title=FRAME_{i//6000:03d}::{data[i:i+6000]}')
+          for i in range(0,len(data),3000):
+              print(f'::notice title=FRAME_{i//3000:03d}::{data[i:i+3000]}')
           PYIMAGE
       - name: Render 15 seconds (silent)
         working-directory: template
