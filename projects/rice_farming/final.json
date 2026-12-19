@@ -1,0 +1,858 @@
+{
+  "shots": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "shots": [
+      {
+        "id": "scene_1",
+        "frames": 499,
+        "set": "riceField",
+        "setParams": {
+          "phase": "green"
+        },
+        "look": "DAY_SUN",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "wave",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                499
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 498,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_2",
+        "frames": 626,
+        "set": "riceField",
+        "setParams": {
+          "phase": "green"
+        },
+        "look": "DAY_SUN",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "shrugOut",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                540
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ],
+              [
+                540,
+                626
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 625,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_3",
+        "frames": 630,
+        "set": "riceField",
+        "setParams": {
+          "phase": "plowed"
+        },
+        "look": "PEACH_HIGHKEY",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "shrugOut",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                540
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ],
+              [
+                540,
+                630
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 629,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_4",
+        "frames": 645,
+        "set": "riceField",
+        "setParams": {
+          "phase": "courtyard"
+        },
+        "look": "DAY_SUN",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "shrugOut",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                540
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ],
+              [
+                540,
+                645
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 644,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_5",
+        "frames": 622,
+        "set": "riceField",
+        "setParams": {
+          "phase": "green"
+        },
+        "look": "DAY_SUN",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "shrugOut",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                540
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ],
+              [
+                540,
+                622
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 621,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_6",
+        "frames": 638,
+        "set": "riceField",
+        "setParams": {
+          "phase": "green"
+        },
+        "look": "DAY_SUN",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "shrugOut",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                540
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ],
+              [
+                540,
+                638
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 637,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_7",
+        "frames": 585,
+        "set": "riceField",
+        "setParams": {
+          "phase": "green"
+        },
+        "look": "DAY_SUN",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "shrugOut",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                540
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ],
+              [
+                540,
+                585
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 584,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_8",
+        "frames": 705,
+        "set": "riceField",
+        "setParams": {
+          "phase": "harvest"
+        },
+        "look": "FIRE_WARM",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "shrugOut",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                540
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "rest",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ],
+              [
+                540,
+                705
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 704,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      },
+      {
+        "id": "scene_9",
+        "frames": 501,
+        "set": "riceField",
+        "setParams": {
+          "phase": "green"
+        },
+        "look": "DAY_SUN",
+        "actors": [
+          {
+            "character": "thukha",
+            "pos": [
+              -2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "wave",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                0,
+                180
+              ],
+              [
+                360,
+                501
+              ]
+            ]
+          },
+          {
+            "character": "shwe_yi",
+            "pos": [
+              2,
+              0
+            ],
+            "clips": [
+              {
+                "clip": "wave",
+                "at": 0
+              }
+            ],
+            "talk": [
+              [
+                180,
+                360
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {
+              "f": 0,
+              "pos": [
+                -0.8,
+                5.7,
+                19
+              ],
+              "target": [
+                0,
+                2.7,
+                -3
+              ]
+            },
+            {
+              "f": 500,
+              "pos": [
+                0.8,
+                5.1,
+                16.5
+              ],
+              "target": [
+                0,
+                2.7,
+                -2
+              ],
+              "ease": "smooth"
+            }
+          ]
+        },
+        "motionBlur": "off"
+      }
+    ],
+    "cast": {
+      "thukha": {
+        "skin": "#E0AE86",
+        "hair": {
+          "style": "rainHat",
+          "color": "#C2A273"
+        },
+        "outfit": {
+          "torso": {
+            "kind": "plain",
+            "color": "#EAE7DF"
+          },
+          "sleeves": {
+            "color": "#E0AE86",
+            "length": 0
+          },
+          "legs": {
+            "color": "#2B354B",
+            "shoes": "#6E4F3A"
+          }
+        }
+      },
+      "shwe_yi": {
+        "skin": "#E0AE86",
+        "hair": {
+          "style": "bun",
+          "color": "#2E2018"
+        },
+        "outfit": {
+          "torso": {
+            "kind": "plain",
+            "color": "#6E9E7A"
+          },
+          "sleeves": {
+            "color": "#6E9E7A",
+            "length": 0.8
+          },
+          "legs": {
+            "color": "#C85A53",
+            "shoes": "#6E4F3A"
+          }
+        }
+      }
+    }
+  },
+  "captions": [],
+  "audio": "audio/narration.wav",
+  "scale": 0.6667
+}
