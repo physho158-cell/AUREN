@@ -1,0 +1,211 @@
+{
+  "character_id": "thukha_pyae_sone",
+  "project": "rice_farming_guide_16x9",
+  "total_actions": 18,
+  "actions": [
+    {
+      "id": "intro_wave_chest",
+      "name": "မိတ်ဆက် နှုတ်ဆက်",
+      "scenes": [
+        1
+      ],
+      "base_anim": "wave",
+      "prop": null,
+      "expression": "big_smile"
+    },
+    {
+      "id": "explain_open_hands",
+      "name": "လက်နှစ်ဖက်ဖွင့် ရှင်းပြ",
+      "scenes": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9
+      ],
+      "base_anim": "talk",
+      "prop": null,
+      "expression": "friendly_speaking"
+    },
+    {
+      "id": "point_field_side",
+      "name": "လယ်ကွင်းဘက် လက်ညှိုးထိုးပြ",
+      "scenes": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "base_anim": "point",
+      "prop": null,
+      "expression": "confident_smile"
+    },
+    {
+      "id": "check_bund_soil",
+      "name": "ကန်သင်း/မြေသား စမ်းကြည့်",
+      "scenes": [
+        2,
+        3
+      ],
+      "base_anim": "kneel_touch",
+      "prop": null,
+      "expression": "focused"
+    },
+    {
+      "id": "hold_seed_basket",
+      "name": "မျိုးစေ့တောင်းကိုင် ရှင်းပြ",
+      "scenes": [
+        4
+      ],
+      "base_anim": "hold",
+      "prop": "woven_seed_basket",
+      "expression": "proud_smile"
+    },
+    {
+      "id": "water_float_test",
+      "name": "ရေစိမ်/အောင်စေ့ဖျင်းစေ့ခွဲ",
+      "scenes": [
+        4
+      ],
+      "base_anim": "bend_dip",
+      "prop": "wooden_water_bucket",
+      "expression": "teaching_look"
+    },
+    {
+      "id": "sow_seeds_scatter",
+      "name": "ပျိုးခင်း မျိုးစေ့ကြဲ",
+      "scenes": [
+        5
+      ],
+      "base_anim": "scatter",
+      "prop": "bamboo_scoop",
+      "expression": "cheerful_focus"
+    },
+    {
+      "id": "shoo_birds",
+      "name": "ငှက်ခြောက်",
+      "scenes": [
+        5
+      ],
+      "base_anim": "wave_high",
+      "prop": null,
+      "expression": "alert_playful"
+    },
+    {
+      "id": "plant_seedling_explain",
+      "name": "ပျိုးပင်စိုက်ရင်း ရှင်းပြ",
+      "scenes": [
+        6
+      ],
+      "base_anim": "bend_plant",
+      "prop": "green_rice_seedling",
+      "expression": "smile_to_camera"
+    },
+    {
+      "id": "inspect_rice_leaf",
+      "name": "စပါးရွက်/ပိုး စစ်ဆေး",
+      "scenes": [
+        7
+      ],
+      "base_anim": "inspect",
+      "prop": "rice_stalk",
+      "expression": "curious_raised_brow"
+    },
+    {
+      "id": "hold_golden_sheaf",
+      "name": "ရွှေဝါရောင် စပါးနှံစည်းကိုင်",
+      "scenes": [
+        8
+      ],
+      "base_anim": "hold_hug",
+      "prop": "golden_rice_sheaf",
+      "expression": "proud_grin"
+    },
+    {
+      "id": "outro_thumbs_up",
+      "name": "အပိတ် လက်မထောင် နှုတ်ဆက်",
+      "scenes": [
+        9
+      ],
+      "base_anim": "thumbs_up",
+      "prop": null,
+      "expression": "beaming_grin"
+    },
+    {
+      "id": "measure_spacing_hands",
+      "name": "လက်တစ်ထွာအကွာအဝေး ပြ",
+      "scenes": [
+        6
+      ],
+      "base_anim": "measure_span",
+      "prop": null,
+      "expression": "teaching_smile"
+    },
+    {
+      "id": "warning_finger_tip",
+      "name": "သတိပေး လက်ညှိုးထောင်",
+      "scenes": [
+        3,
+        5,
+        7
+      ],
+      "base_anim": "finger_up",
+      "prop": null,
+      "expression": "serious_friendly"
+    },
+    {
+      "id": "push_harrow_gate",
+      "name": "ထွန်ကိုင် / ရေတံခါးဖွင့်ပိတ်",
+      "scenes": [
+        3,
+        7
+      ],
+      "base_anim": "push_pull",
+      "prop": "wooden_harrow_handle",
+      "expression": "determined"
+    },
+    {
+      "id": "soak_sack_fertilize",
+      "name": "မျိုးစေ့အိတ်စိုအုပ် / မြေဩဇာကြဲ",
+      "scenes": [
+        4,
+        7
+      ],
+      "base_anim": "cover_scatter",
+      "prop": "wet_burlap_sack",
+      "expression": "careful_smile"
+    },
+    {
+      "id": "harvest_sickle_dry",
+      "name": "တံစဉ်နဲ့ရိတ် / နေလှန်း",
+      "scenes": [
+        8
+      ],
+      "base_anim": "swing_spread",
+      "prop": "sickle",
+      "expression": "satisfied_smile"
+    },
+    {
+      "id": "walk_bund_transition",
+      "name": "လယ်ကန်သင်းပေါ် လမ်းလျှောက်",
+      "scenes": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "base_anim": "walk",
+      "prop": null,
+      "expression": "relaxed_smile"
+    }
+  ],
+  "reference_sheets": [
+    "assets/mc_actions_12.png",
+    "assets/mc_actions_6.png"
+  ]
+}

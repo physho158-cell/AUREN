@@ -1,0 +1,333 @@
+{
+  "project": "rice_farming",
+  "title": "စပါးစိုက်နည်း (သုခပြည့်စုံ + ရွှေရီဦး)",
+  "aspectRatio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio_duration_seconds": 181.68,
+  "total_frames_30fps": 5451,
+  "audio_file": "projects/rice_farming/audio/rice_farming_full_dialogue.mp3",
+  "fast_render_scale": 0.6667,
+  "global_ambient_motion": {
+    "clouds": "slow_drift_left_to_right",
+    "water": "gentle_sine_ripple_and_sky_reflection",
+    "foliage": "subtle_breeze_sway",
+    "mouth_animation": "speaker_active_talk_cycle (open/close toggle @ 6-8 Hz on active speaker, idle smile on listener)",
+    "eye_blink": "random_blink_every_3_to_5s"
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "name": "အဖွင့် မိတ်ဆက်",
+      "start_s": 0.0,
+      "end_s": 16.29,
+      "bg": "assets/bg/paddy_field_day.png",
+      "look": "DAY_SUN",
+      "camera": {
+        "opening": "wide_establishing_aerial_to_eye_level",
+        "mid": "medium_two_shot_push_in",
+        "easing": "ease_in_out",
+        "focus": "Thukha center-left, ShweYi enters right"
+      },
+      "speakers": [
+        "thukha_pyae_sone",
+        "shwe_yi_oo"
+      ],
+      "thukha_actions": [
+        "intro_wave_chest",
+        "explain_open_hands"
+      ],
+      "shwe_yi_oo_actions": [
+        "curious_tilt_ask"
+      ],
+      "vfx": [
+        "cloud_drift",
+        "water_ripple",
+        "subtle_breeze_sway"
+      ],
+      "sfx": [
+        "bell_pop.wav"
+      ]
+    },
+    {
+      "scene": 2,
+      "name": "ရာသီနဲ့ ကန်သင်းစစ်ဆေးခြင်း",
+      "start_s": 16.64,
+      "end_s": 37.5,
+      "bg": "assets/bg/paddy_field_day.png",
+      "look": "DAY_SUN",
+      "camera": {
+        "opening": "slow_pan_right_along_bund",
+        "mid": "over_shoulder_to_close_up_bund",
+        "easing": "smooth_linear",
+        "focus": "Raised dirt bunds & hilltop pagoda background"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "walk_bund_transition",
+        "point_field_side",
+        "check_bund_soil"
+      ],
+      "shwe_yi_oo_actions": [
+        "raise_hand_ask",
+        "point_curious"
+      ],
+      "vfx": [
+        "cloud_drift",
+        "water_ripple",
+        "dust_motes"
+      ],
+      "sfx": [
+        "pop_b.wav"
+      ]
+    },
+    {
+      "scene": 3,
+      "name": "မြေပြုပြင်ခြင်း",
+      "start_s": 37.5,
+      "end_s": 58.5,
+      "bg": "assets/bg/plowed_field_morning.png",
+      "look": "PEACH_HIGHKEY",
+      "camera": {
+        "opening": "low_angle_track_muddy_furrows",
+        "mid": "medium_push_in_on_warning",
+        "easing": "ease_out",
+        "focus": "Wooden harrow & sky-reflecting furrows"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "push_harrow_gate",
+        "warning_finger_tip",
+        "check_bund_soil"
+      ],
+      "shwe_yi_oo_actions": [
+        "curious_tilt_ask",
+        "surprised_really"
+      ],
+      "vfx": [
+        "morning_mist_drift",
+        "water_ripple",
+        "mud_splash_subtle"
+      ],
+      "sfx": [
+        "click.wav"
+      ]
+    },
+    {
+      "scene": 4,
+      "name": "မျိုးစေ့ရွေးနဲ့ အညှောင့်ဖောက်ခြင်း",
+      "start_s": 58.5,
+      "end_s": 80.0,
+      "bg": "assets/bg/village_courtyard_day.png",
+      "look": "DAY_SUN",
+      "camera": {
+        "opening": "medium_two_shot_courtyard",
+        "mid": "tight_closeup_seed_bucket_float_test",
+        "outro": "pull_back_to_wet_burlap_sack",
+        "easing": "ease_in_out",
+        "focus": "Water bucket cross-section & woven seed basket"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "hold_seed_basket",
+        "water_float_test",
+        "soak_sack_fertilize"
+      ],
+      "shwe_yi_oo_actions": [
+        "point_curious",
+        "count_steps"
+      ],
+      "vfx": [
+        "water_splash_droplets",
+        "floating_seeds",
+        "dappled_sunlight"
+      ],
+      "sfx": [
+        "bell_pop.wav"
+      ]
+    },
+    {
+      "scene": 5,
+      "name": "ပျိုးထောင်ခြင်း",
+      "start_s": 80.0,
+      "end_s": 100.4,
+      "bg": "assets/bg/seedling_paddy_day.png",
+      "look": "DAY_COOL",
+      "camera": {
+        "opening": "wide_seedbed_pan_left",
+        "mid": "quick_tilt_up_to_flying_birds",
+        "easing": "ease_out",
+        "focus": "Seed scattering arc & shooing birds"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "sow_seeds_scatter",
+        "shoo_birds",
+        "warning_finger_tip"
+      ],
+      "shwe_yi_oo_actions": [
+        "raise_hand_ask",
+        "surprised_really"
+      ],
+      "vfx": [
+        "seed_scatter_arc",
+        "birds_fly_away",
+        "water_ripple"
+      ],
+      "sfx": [
+        "pop_b.wav"
+      ]
+    },
+    {
+      "scene": 6,
+      "name": "ပျိုးနှုတ်နဲ့ ကောက်စိုက်ခြင်း",
+      "start_s": 100.75,
+      "end_s": 122.0,
+      "bg": "assets/bg/seedling_paddy_day.png",
+      "look": "DAY_COOL",
+      "camera": {
+        "opening": "medium_side_track_rows",
+        "mid": "closeup_hand_span_spacing_measure",
+        "outro": "low_angle_planting_seedling",
+        "easing": "ease_in_out",
+        "focus": "Row spacing & green seedling roots"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "measure_spacing_hands",
+        "plant_seedling_explain"
+      ],
+      "shwe_yi_oo_actions": [
+        "curious_tilt_ask",
+        "admire_seedling"
+      ],
+      "vfx": [
+        "water_ripple_rings",
+        "gentle_breeze_sway"
+      ],
+      "sfx": [
+        "click.wav"
+      ]
+    },
+    {
+      "scene": 7,
+      "name": "ရေသွင်း၊ မြေဩဇာနဲ့ ပိုးကာကွယ်ခြင်း",
+      "start_s": 122.0,
+      "end_s": 141.5,
+      "bg": "assets/bg/seedling_paddy_day.png",
+      "look": "DAY_COOL",
+      "camera": {
+        "opening": "slow_pan_to_water_sluice_gate",
+        "mid": "medium_push_in_leaf_inspection",
+        "easing": "smooth_linear",
+        "focus": "Cascading sluice gate water & green rice stalk"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "push_harrow_gate",
+        "soak_sack_fertilize",
+        "inspect_rice_leaf"
+      ],
+      "shwe_yi_oo_actions": [
+        "point_curious",
+        "count_steps"
+      ],
+      "vfx": [
+        "sluice_water_cascade",
+        "foam_blocks",
+        "breeze_sway"
+      ],
+      "sfx": [
+        "loading_soft.wav"
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "ရိတ်သိမ်းခြင်းနဲ့ နေလှန်းခြင်း",
+      "start_s": 141.5,
+      "end_s": 165.0,
+      "bg": "assets/bg/golden_harvest_sunset.png",
+      "look": "DUSK_MAGENTA",
+      "camera": {
+        "opening": "golden_hour_wide_slow_dolly_in",
+        "mid": "medium_orbit_sickle_harvest",
+        "outro": "slow_pull_back_to_pagoda_silhouette",
+        "easing": "ease_in_out",
+        "focus": "Ripe golden rice stalks & sunset pagodas"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "harvest_sickle_dry",
+        "hold_golden_sheaf"
+      ],
+      "shwe_yi_oo_actions": [
+        "raise_hand_ask",
+        "surprised_really"
+      ],
+      "vfx": [
+        "golden_stalk_sway",
+        "warm_dust_motes",
+        "sunset_glow"
+      ],
+      "sfx": [
+        "bell_pop.wav"
+      ]
+    },
+    {
+      "scene": 9,
+      "name": "အပိတ် နှုတ်ဆက်",
+      "start_s": 165.0,
+      "end_s": 181.68,
+      "bg": "assets/bg/paddy_field_day.png",
+      "look": "DAY_SUN",
+      "camera": {
+        "opening": "medium_two_shot_center",
+        "outro": "gentle_slow_pull_back_wide_fade",
+        "easing": "ease_out",
+        "focus": "Thukha thumbs-up & ShweYi waving goodbye"
+      },
+      "speakers": [
+        "shwe_yi_oo",
+        "thukha_pyae_sone"
+      ],
+      "thukha_actions": [
+        "explain_open_hands",
+        "outro_thumbs_up"
+      ],
+      "shwe_yi_oo_actions": [
+        "aha_got_it",
+        "outro_wave"
+      ],
+      "vfx": [
+        "cloud_drift",
+        "water_ripple",
+        "subtle_breeze_sway"
+      ],
+      "sfx": [
+        "bell_pop.wav"
+      ]
+    }
+  ]
+}

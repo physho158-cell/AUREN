@@ -1,0 +1,57 @@
+{
+  "character_id": "shwe_yi_oo",
+  "reference_sheets": [
+    "assets/shwe_yi_oo_actions_8.png"
+  ],
+  "total_actions": 8,
+  "actions": [
+    {
+      "id": "curious_tilt_ask",
+      "name": "ခေါင်းစောင်းပြီး စူးစမ်းမေး",
+      "base_anim": "tilt_ask",
+      "expression": "inquisitive"
+    },
+    {
+      "id": "raise_hand_ask",
+      "name": "လက်ထောင် မေး",
+      "base_anim": "wave_ask",
+      "expression": "bright_attentive"
+    },
+    {
+      "id": "point_curious",
+      "name": "လယ်/ပစ္စည်းဘက် လက်ညှိုးထိုးမေး",
+      "base_anim": "point",
+      "expression": "questioning_smile"
+    },
+    {
+      "id": "surprised_really",
+      "name": "အံ့ဩ reaction",
+      "base_anim": "surprise",
+      "expression": "amazed_o"
+    },
+    {
+      "id": "count_steps",
+      "name": "လက်ချောင်းနဲ့ အဆင့်ရေတွက်",
+      "base_anim": "count",
+      "expression": "smart_smile"
+    },
+    {
+      "id": "aha_got_it",
+      "name": "ဪ… နားလည်ပြီ reaction",
+      "base_anim": "nod_tap",
+      "expression": "enlightened_grin"
+    },
+    {
+      "id": "admire_seedling",
+      "name": "ပျိုးပင်လေး ကိုင်ကြည့်",
+      "base_anim": "hold_gentle",
+      "expression": "delighted_smile"
+    },
+    {
+      "id": "outro_wave",
+      "name": "ကျေးဇူးတင် လက်ပြနှုတ်ဆက်",
+      "base_anim": "wave",
+      "expression": "warm_smile"
+    }
+  ]
+}
