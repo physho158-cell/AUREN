@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { CanvasHost } from "./remotion/CanvasHost";
+import { RicePreview3D } from "./remotion/RicePreview3D";
 import { Final, type FinalProps } from "./remotion/Final";
 
 const frames = (file: { shots: { frames: number }[] }) => file.shots.reduce((n, s) => n + s.frames, 0);
@@ -18,6 +19,7 @@ const SHEETS: [string, string, number, number, number][] = [
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="RicePreview3D" component={RicePreview3D} fps={30} width={1280} height={720} durationInFrames={450} />
     {/* The finished video. Always render with --props=projects/<name>/final.json (written by scripts/build-video.ts). */}
     <Composition
       id="Final" component={Final} fps={30} width={720} height={960} durationInFrames={30} defaultProps={SAMPLE}

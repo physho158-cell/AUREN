@@ -2,6 +2,10 @@ name: Render Blocky 3D YouTube (6 Chunks)
 on:
   workflow_dispatch:
     inputs:
+      preview_only:
+        description: Render the 15-second visual-only 3D preview (true)
+        required: true
+        default: 'true'
       project:
         description: Project name
         required: true
@@ -21,7 +25,47 @@ on:
 permissions:
   contents: read
 jobs:
+  preview:
+    if: ${{ inputs.preview_only == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: template/package-lock.json
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci --no-audit --no-fund
+        working-directory: template
+      - name: Render visual test frame
+        working-directory: template
+        run: |
+          mkdir -p ../out
+          npx remotion still src/index.ts RicePreview3D ../out/rice3d_test.png --frame=180 --gl=swangle
+          ffmpeg -loglevel error -y -i ../out/rice3d_test.png -vf scale=480:-2 -q:v 15 ../out/rice3d_test.jpg
+          python3 - <<'PYIMAGE'
+          import base64
+          data=base64.b64encode(open('../out/rice3d_test.jpg','rb').read()).decode()
+          for i in range(0,len(data),6000):
+              print(f'::notice title=FRAME_{i//6000:03d}::{data[i:i+6000]}')
+          PYIMAGE
+      - name: Render 15 seconds (silent)
+        working-directory: template
+        run: npx remotion render src/index.ts RicePreview3D ../out/rice3d_silent.mp4 --codec=h264 --gl=swangle --concurrency=2 --frames=0-449
+      - name: Mux unchanged original MP3
+        run: |
+          ffmpeg -y -i out/rice3d_silent.mp4 -i projects/rice_farming/audio/rice_farming_full_dialogue.mp3 -t 15 -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -movflags +faststart out/rice_farming_scene1_3d_preview.mp4
+          ffmpeg -v error -i out/rice_farming_scene1_3d_preview.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rice-farming-scene1-real-3d-preview
+          path: out/rice_farming_scene1_3d_preview.mp4
+          if-no-files-found: error
+          retention-days: 14
   plan:
+    if: ${{ inputs.preview_only == 'false' }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.split.outputs.matrix }}
@@ -38,6 +82,8 @@ jobs:
           from pathlib import Path
           total = int(os.environ['TOTAL'])
           project = os.environ['PROJECT']
+          if project == 'rice_farming':
+              raise SystemExit('Full rice_farming render is blocked until the new 3D preview is approved and all nine scenes are rebuilt.')
           if not re.fullmatch(r'[a-zA-Z0-9_-]+', project) or total < 6:
               raise SystemExit('Invalid project name or total_frames (minimum 6)')
           path = Path('projects') / project / 'final.json'
