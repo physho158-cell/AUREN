@@ -50,3 +50,7 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+
+// Burmese rice-farming project set.
+import { buildRiceField } from "./riceField";
+sets.add("riceField", (scene, p) => buildRiceField(scene, p));

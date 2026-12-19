@@ -3,6 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PROJECT="${PROJECT:-rice_farming}"
 RENDER_SCALE="${RENDER_SCALE:-0.6667}"
+# The requested rounded 0.6667 yields fractional pixels (720.036), which
+# Remotion rejects. Use exact two-thirds for 1280x720 output.
+if [[ "$RENDER_SCALE" == "0.6667" ]]; then RENDER_SCALE="0.6666666666666666"; fi
 RENDER_GL="${RENDER_GL:-swangle}"
 CONCURRENCY="${CONCURRENCY:-2}"
 OUT_FILE="${OUT_FILE:-out/${PROJECT}.mp4}"
