@@ -1,6 +1,7 @@
 // Scene-one visual prototype. All scenery and characters below are Three.js geometry;
 // no reference images or 2D character cutouts are used in the scene.
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { programs } from '../Engine';
 
 const material = (color: string, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness });
@@ -12,6 +13,12 @@ programs.add('ricePreview3d', (engine, props) => {
   engine.renderer.toneMapping = THREE.ACESFilmicToneMapping;
   engine.renderer.toneMappingExposure = 1.15;
   scene.background = new THREE.Color('#79bfff');
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(190,24,16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite:false,
+    uniforms: { top:{value:new THREE.Color('#4da6ff')}, bottom:{value:new THREE.Color('#bfe4ff')} },
+    vertexShader: 'varying vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 p; void main(){ float h=clamp(normalize(p).y*.75+.35,0.,1.); gl_FragColor=vec4(mix(bottom,top,h),1.); }'
+  })); scene.add(sky);
   scene.add(new THREE.HemisphereLight('#dbf1ff', '#728347', 2.0));
   const sun = new THREE.DirectionalLight('#fff0c9', 3.3);
   sun.position.set(-15, 32, 17); sun.castShadow = true;
@@ -19,6 +26,12 @@ programs.add('ricePreview3d', (engine, props) => {
   Object.assign(sun.shadow.camera, {left:-25,right:25,top:25,bottom:-25,near:1,far:100});
   sun.shadow.bias = -0.00035; scene.add(sun);
   const brown = material('#9c6b43'), wood = material('#7c4f2b'), green = material('#4e9a28'), lightGreen = material('#6ec137');
+  // Procedural texture details are generated on 3D materials, not flat character art.
+  const earthCanvas=document.createElement('canvas'); earthCanvas.width=256;earthCanvas.height=256;
+  const earthContext=earthCanvas.getContext('2d')!;earthContext.fillStyle='#a9784d';earthContext.fillRect(0,0,256,256);
+  for(let i=0;i<1200;i++){const x=(i*73)%256,y=(i*137)%256;earthContext.fillStyle=i%3?'#b88959':'#8c613c';earthContext.fillRect(x,y,2+(i%3),1+(i%2));}
+  const earthTexture=new THREE.CanvasTexture(earthCanvas);earthTexture.colorSpace=THREE.SRGBColorSpace;earthTexture.wrapS=earthTexture.wrapT=THREE.RepeatWrapping;earthTexture.repeat.set(5,2);
+  const texturedEarth=new THREE.MeshStandardMaterial({map:earthTexture,roughness:1});
   const waterMat = new THREE.MeshStandardMaterial({color:'#5bafe8', roughness:0.18, metalness:0.22});
   const shadow = (obj: THREE.Object3D) => { obj.traverse(o => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return obj; };
   const box = (w:number,h:number,d:number,mat:THREE.Material,x:number,y:number,z:number,parent:THREE.Object3D=scene) => {
@@ -37,7 +50,7 @@ programs.add('ricePreview3d', (engine, props) => {
     for(const dx of [-4.2,4.2]) box(.42,.45,7,brown,x+dx,y+.16,z);
   }
   // Foreground bund with non-flat stepped shoulders.
-  box(56,1.0,8,brown,0,-.55,2); box(56,.35,6,material('#b88750'),0,-.01,2);
+  box(56,1.0,8,brown,0,-.55,2); box(56,.35,6,texturedEarth,0,-.01,2);
   // Dense rice plants as shared instanced low-poly leaf geometry, not cubes.
   const bladeGeometry = new THREE.ConeGeometry(.12, 1.35, 4);
   const plants = new THREE.InstancedMesh(bladeGeometry, lightGreen, 2600);
@@ -93,10 +106,20 @@ programs.add('ricePreview3d', (engine, props) => {
     const root=new THREE.Group();root.position.set(x,.2,1);scene.add(root);
     const upper=new THREE.Group();root.add(upper);
     const skin=material('#e0ae86'), shirt=material(female?'#6e9e7a':'#eae7df'), hair=material(female?'#2e2018':'#3e2a1e'), cloth=material(female?'#c85a53':'#2b354b');
-    const torso=box(1.55,1.6,.72,shirt,0,2.65,0,upper);
+    const round = (w:number,h:number,d:number,mat:THREE.Material,x:number,y:number,z:number,parent:THREE.Object3D) => {
+      const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,.12),mat);m.position.set(x,y,z);parent.add(m);return m;
+    };
+    const torso=round(1.55,1.6,.72,shirt,0,2.65,0,upper);
     // Wrap skirt / paso covers the top of the legs.
-    box(1.62,1.05,.83,cloth,0,1.45,0,upper);
-    if(!female) { for(let i=-2;i<=2;i++) box(.035,1.02,.84,material('#8a3036'),i*.27,1.46,0,upper); }
+    round(1.62,1.05,.83,cloth,0,1.45,0,upper);
+    if(!female) {
+      const stripe=material('#8a3036');
+      for(let i=-3;i<=3;i++) box(.025,1.0,.845,stripe,i*.21,1.46,0,upper);
+      for(let j=-2;j<=2;j++) box(1.58,.025,.847,stripe,0,1.46+j*.16,0,upper);
+    } else {
+      const motif=material('#a5413f');for(let j=-2;j<=2;j++) box(1.56,.035,.845,motif,0,1.46+j*.17,0,upper);
+      for(let j=0;j<4;j++){const button=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),material('#f7efe0'));button.position.set(0,2.15+j*.29,.385);upper.add(button);}
+    }
     const head=new THREE.Group();head.position.set(0,3.63,0);upper.add(head);
     const face=new THREE.Mesh(new THREE.SphereGeometry(.67,20,14),skin); face.scale.set(1,1.1,.88); head.add(face);
     const cap=new THREE.Mesh(new THREE.SphereGeometry(.68,20,12,0,Math.PI*2,0,Math.PI*.55),hair);cap.position.y=.27;head.add(cap);
@@ -118,13 +141,13 @@ programs.add('ricePreview3d', (engine, props) => {
     }
     const arms = [-1,1].map(side => {
       const pivot=new THREE.Group();pivot.position.set(side*1.02,3.28,0);upper.add(pivot);
-      const sleeve=box(.46,.75,.58,shirt,0,-.38,0,pivot);
+      const sleeve=round(.48,.75,.58,shirt,0,-.38,0,pivot);
       const elbow=new THREE.Group();elbow.position.y=-.77;pivot.add(elbow);
-      const fore=box(.43,.72,.52,skin,0,-.36,0,elbow);sleeve.castShadow=fore.castShadow=true;
+      const fore=round(.43,.72,.52,skin,0,-.36,0,elbow);sleeve.castShadow=fore.castShadow=true;
       const hand=new THREE.Mesh(new THREE.SphereGeometry(.24,10,8),skin); hand.position.y=-.72; elbow.add(hand);
       return {pivot,elbow,side};
     });
-    const legs=[-1,1].map(side=>{const hip=new THREE.Group();hip.position.set(side*.4,1.05,0);upper.add(hip);box(.55,.85,.58,skin,0,-.42,0,hip);box(.65,.17,.95,wood,0,-.87,.16,hip);return hip;});
+    const legs=[-1,1].map(side=>{const hip=new THREE.Group();hip.position.set(side*.4,1.05,0);upper.add(hip);round(.55,.85,.58,skin,0,-.42,0,hip);round(.65,.17,.95,wood,0,-.87,.16,hip);return hip;});
     shadow(root);
     return {root,upper,head,mouth,eyes,arms,legs};
   };
@@ -136,7 +159,7 @@ programs.add('ricePreview3d', (engine, props) => {
     // Three separately framed moving 3D camera shots in the first 15 seconds.
     let a:number[],b:number[],ta:number[],tb:number[],u:number;
     if(t<4.5) {u=smooth(t/4.5);a=[0,12,30];b=[0,7.4,21];ta=[0,1.8,-9];tb=[0,2.8,-2];}
-    else if(t<10) {u=smooth((t-4.5)/5.5);a=[.7,5.7,17];b=[-1,5.0,14];ta=[0,2.5,0];tb=[-.5,2.8,0];}
+    else if(t<10) {u=smooth((t-4.5)/5.5);a=[.7,5.7,14];b=[-1,5.0,11.8];ta=[0,2.5,0];tb=[-.5,2.8,0];}
     else {u=smooth((t-10)/5);a=[-4.3,4.4,9.5];b=[-3.2,4.8,8.4];ta=[-2.9,3.0,1];tb=[-2.9,3.2,1];}
     camera.position.set(...a as [number,number,number]).lerp(new THREE.Vector3(...b as [number,number,number]),u);
     const target=new THREE.Vector3(...ta as [number,number,number]).lerp(new THREE.Vector3(...tb as [number,number,number]),u);camera.lookAt(target);
