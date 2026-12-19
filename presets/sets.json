@@ -1,0 +1,58 @@
+{
+  "sets": [
+    {
+      "id": "paddy_field_day",
+      "name": "လယ်ကွင်း / လယ်ကန်သင်း (နေ့အလင်း)",
+      "reference_image": "assets/bg/paddy_field_day.png",
+      "look": "DAY_SUN",
+      "scenes": [
+        1,
+        2,
+        9
+      ],
+      "notes": "Traditional Burmese rice paddy with raised dirt bunds, bamboo stilt hut, palm trees, green hills, and golden hilltop pagoda."
+    },
+    {
+      "id": "plowed_field_morning",
+      "name": "ရေသွင်း ထွန်ယက်ထားတဲ့ လယ်ကွင်း (မနက်အလင်း)",
+      "reference_image": "assets/bg/plowed_field_morning.png",
+      "look": "PEACH_HIGHKEY",
+      "scenes": [
+        3
+      ],
+      "notes": "Flooded furrowed muddy field reflecting morning sky, wooden harrow in foreground, bamboo grove, distant hilltop pagoda."
+    },
+    {
+      "id": "village_courtyard_day",
+      "name": "ရွာအိမ်ဝင်း / ရေအိုး (နေ့အလင်း)",
+      "reference_image": "assets/bg/village_courtyard_day.png",
+      "look": "DAY_SUN",
+      "scenes": [
+        4
+      ],
+      "notes": "Traditional Burmese bamboo stilt house courtyard, woven baskets of rice seeds, terracotta water pots (ye-oh), wooden bucket, banana trees, hilltop pagoda."
+    },
+    {
+      "id": "seedling_paddy_day",
+      "name": "စိမ်းစိုနေတဲ့ ပျိုးခင်း / စပါးခင်း (နေ့အလင်း)",
+      "reference_image": "assets/bg/seedling_paddy_day.png",
+      "look": "DAY_COOL",
+      "scenes": [
+        5,
+        6,
+        7
+      ],
+      "notes": "Neatly lined green rice seedlings in shallow sky-reflecting water with wooden irrigation sluice gate on the bund."
+    },
+    {
+      "id": "golden_harvest_sunset",
+      "name": "ရွှေဝါရောင် စပါးခင်း (နေဝင်ဆည်းဆာ)",
+      "reference_image": "assets/bg/golden_harvest_sunset.png",
+      "look": "DUSK_MAGENTA",
+      "scenes": [
+        8
+      ],
+      "notes": "Ripe drooping golden rice stalks ready for harvest, hay stacks under wooden shelter, glowing pagoda silhouettes at sunset."
+    }
+  ]
+}

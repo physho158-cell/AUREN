@@ -1,0 +1,123 @@
+name: Render Blocky 3D YouTube (6 Chunks)
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project name
+        required: true
+        default: rice_farming
+      total_frames:
+        description: Total frames at 30 fps
+        required: true
+        default: '5451'
+      scale:
+        description: Render scale (0.6667 for 720p, 1 for 1080p)
+        required: true
+        default: '0.6667'
+      gl:
+        description: Remotion GL backend
+        required: true
+        default: swangle
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.split.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate render input and split frames
+        id: split
+        env:
+          TOTAL: ${{ inputs.total_frames }}
+          PROJECT: ${{ inputs.project }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          total = int(os.environ['TOTAL'])
+          project = os.environ['PROJECT']
+          if not re.fullmatch(r'[a-zA-Z0-9_-]+', project) or total < 6:
+              raise SystemExit('Invalid project name or total_frames (minimum 6)')
+          path = Path('projects') / project / 'final.json'
+          if not path.is_file():
+              raise SystemExit(f'Missing {path}: story_outline.json is not a renderable Final composition. Author Final props first.')
+          props = json.loads(path.read_text())
+          shots = props['shots']
+          if sum(s['frames'] for s in shots['shots']) != total or shots.get('fps') != 30:
+              raise SystemExit('Final props frame count or fps does not match inputs')
+          if (shots.get('width'), shots.get('height')) != (1920, 1080):
+              raise SystemExit('Final props must be 1920x1080 before scaling')
+          if props.get('audio') != 'audio/narration.wav':
+              raise SystemExit('Final props must reference audio/narration.wav')
+          ranges = [{'id': i, 'frames': f'{i*total//6}-{(i+1)*total//6-1}'} for i in range(6)]
+          print(ranges)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('matrix=' + json.dumps({'include': ranges}, separators=(',', ':')) + '\n')
+          PY
+  chunk:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: chunk (${{ matrix.id }}, ${{ matrix.frames }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: template/package-lock.json
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - run: npm ci --no-audit --no-fund
+        working-directory: template
+      - name: Render chunk
+        env:
+          PROJECT: ${{ inputs.project }}
+          RENDER_FRAMES: ${{ matrix.frames }}
+          RENDER_SCALE: ${{ inputs.scale }}
+          RENDER_GL: ${{ inputs.gl }}
+          OUT_FILE: out/chunk_${{ matrix.id }}.mp4
+        run: bash scripts/render.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.id }}
+          path: out/chunk_${{ matrix.id }}.mp4
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks/
+          merge-multiple: true
+      - name: Concatenate chunks
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          mkdir -p out
+          for i in 0 1 2 3 4 5; do
+            test -f "chunks/chunk_${i}.mp4"
+            echo "file '$PWD/chunks/chunk_${i}.mp4'" >> chunks/list.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i chunks/list.txt -c copy "out/${PROJECT}_youtube_16x9.mp4"
+      - name: Verify duration
+        env:
+          PROJECT: ${{ inputs.project }}
+          TOTAL_FRAMES: ${{ inputs.total_frames }}
+        run: python3 scripts/verify_chunks.py --final "out/${PROJECT}_youtube_16x9.mp4" --chunks-dir chunks --expected-frames "$TOTAL_FRAMES" --fps 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-${{ inputs.project }}-youtube-16x9
+          path: out/${{ inputs.project }}_youtube_16x9.mp4
+          if-no-files-found: error
+          retention-days: 14

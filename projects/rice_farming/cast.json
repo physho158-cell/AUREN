@@ -1,0 +1,52 @@
+{
+  "channel_style": "Burmese Blocky 3D YouTube (16:9)",
+  "characters": [
+    {
+      "id": "thukha_pyae_sone",
+      "name": "သုခပြည့်စုံ (Thukha Pyae Sone)",
+      "role": "host / narrator",
+      "description": "Young Burmese village hunter/storyteller with warm tan skin, short dark brown hair, wide-brimmed woven straw/bamboo hat with brown band and chin cord, worn off-white sleeveless cotton singlet (swut-kyel), indigo-and-crimson checkered paso (longyi) tied kha-taung-kyaik style above the knees, and brown flip-flops (hnyat-phanat).",
+      "reference_image": "assets/mc_reference.jpg",
+      "colors": {
+        "skin": "#E0AE86",
+        "hair": "#3E2A1E",
+        "hat_body": "#C2A273",
+        "hat_band": "#6E4B32",
+        "hat_cord": "#8C6D46",
+        "shirt": "#EAE7DF",
+        "paso_base": "#2B354B",
+        "paso_stripe": "#8A3036",
+        "sandals": "#6E4F3A"
+      },
+      "accessories": [
+        "wide_brim_woven_hat",
+        "chin_cord",
+        "flip_flops"
+      ],
+      "outfit_style": "swut_kyel_and_kha_taung_kyaik_paso",
+      "intro_line": "ဒါကတော့ ကျွန်တော်ပါ ကျွန်တော့်နာမည်ကတော့ သုခပြည့်စုံလို့ ခေါ်ပါတယ် ကျွန်တော်ဒီနေ့ ခင်ဗျားတို့ကို စပါးစိုက်နည်း သင်ပေးမှာ ဖြစ်ပါတယ်"
+    },
+    {
+      "id": "shwe_yi_oo",
+      "name": "ရွှေရီဦး (Shwe Yi Oo)",
+      "role": "co-host / curious learner",
+      "description": "Friendly young Burmese village girl co-host with warm tan skin, subtle yellow-cream thanaka cheek patches, dark low bun with a tiny white jasmine flower, soft sage-green traditional eingyi blouse, terracotta coral patterned htamein wrap skirt, and flat brown sandals.",
+      "reference_image": "assets/shwe_yi_oo_reference.png",
+      "colors": {
+        "skin": "#E0AE86",
+        "thanaka": "#F2E3B3",
+        "hair": "#2E2018",
+        "flower": "#F8F8F5",
+        "shirt": "#6E9E7A",
+        "htamein_base": "#C85A53",
+        "sandals": "#6E4F3A"
+      },
+      "accessories": [
+        "thanaka_cheeks",
+        "jasmine_hair_flower",
+        "flat_sandals"
+      ],
+      "outfit_style": "traditional_eingyi_and_htamein"
+    }
+  ]
+}
